@@ -30,6 +30,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   let isGrounded = false;
   let toastTimeout = null;
 
+  // Di luar loop (bersama state game)
+  const desiredCamTarget = new BABYLON.Vector3();
+
   const inputMap = {};
   window.addEventListener("keydown", (e) => {
     inputMap[e.code] = true;
@@ -501,7 +504,9 @@ window.addEventListener("DOMContentLoaded", async () => {
       playerRoot.position.y + 1.4,
       playerRoot.position.z
     );
-    camera.target.lerpToRef(camTarget, Math.min(1, 10 * dt), camera.target);
+    camera.setTarget(
+      BABYLON.Vector3.Lerp(camera.target, camTarget, Math.min(1, 10 * dt))
+    );
 
     // Cek jatuh ke jurang
     if (playerRoot.position.y < FALL_RESET_Y) {
@@ -563,6 +568,15 @@ window.addEventListener("DOMContentLoaded", async () => {
       finalTimeEl.textContent = formatTime(elapsedTime);
       winModalEl.classList.remove("hidden");
     }
+
+    // Di dalam loop render
+    desiredCamTarget.set(
+      playerRoot.position.x,
+      playerRoot.position.y + 1.4,
+      playerRoot.position.z
+    );
+    BABYLON.Vector3.LerpToRef(camera.target, desiredCamTarget, Math.min(1, 10 * dt), desiredCamTarget);
+    camera.setTarget(desiredCamTarget);
   });
 
   window.addEventListener("resize", () => {
