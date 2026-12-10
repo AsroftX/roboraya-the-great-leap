@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboRaya: The Great Leap</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-badge">
+        <span class="label">KOIN</span>
+        <span id="coinCount" class="value">0 / 8</span>
+      </div>
+      <div class="hud-badge">
+        <span class="label">CHECKPOINT</span>
+        <span id="checkpointLabel" class="value">#1 (Start)</span>
+      </div>
+      <div class="hud-badge">
+        <span class="label">WAKTU</span>
+        <span id="timerText" class="value">00:00.0</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div class="hud-controls">
+      <span><b>WASD / Panah</b>: Bergerak</span>
+      <span><b>Spasi</b>: Lompat</span>
+      <span><b>R</b>: Reset ke Checkpoint</span>
+    </div>
+  </div>
+
+  <!-- Overlay Menang -->
+  <div id="winModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Garis Finish Tercapai!</h2>
+      <p>RoboRaya berhasil melewati seluruh lompatan di angkasa.</p>
+      <div class="modal-stats">
+        <div>Koin Terkumpul: <strong id="finalCoins">0</strong></div>
+        <div>Waktu Tempuh: <strong id="finalTime">00:00.0</strong></div>
+      </div>
+      <button id="restartBtn" type="button">Main Lagi</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
